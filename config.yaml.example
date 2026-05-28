@@ -1,0 +1,21 @@
+sisense:
+  url: https://your-sisense-instance.com
+  token: YOUR_API_TOKEN_HERE   # Admin → REST API → v1.0 → GET /authentication/tokens/api
+  bulk: true  # set false to update plugins one at a time instead of a single batch request
+
+# Plugins to enable.
+# Accepts short names (SwitchDimension) or full names (plugin-SwitchDimension).
+# Matching is case-insensitive.
+#
+# Default behavior:  enable listed plugins; leave every other plugin unchanged.
+# With --strict:     also disable any currently-enabled plugin NOT in this list,
+#                    making the instance exactly match this config.
+enable_plugins:
+  - examplePlugin
+
+# Plugins to explicitly disable (optional).
+# Only needed in the default sync (no --strict), where unlisted plugins are
+# left alone. Listing a plugin here ensures it stays off and documents the
+# intentional exclusion.
+# disable_plugins:
+#   - anotherExamplePlugin
