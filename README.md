@@ -1,10 +1,13 @@
 # Sisense Plugin Manager
 
-This repository is a convenient way to access the code from the Sisense Community article [Managing Sisense Plugin States via the REST API](https://community.sisense.com/forum/add-ons-plug-ins-28/topic/managing-sisense-plugin-states-via-the-rest-api-5363/). The article covers the background, use cases, and configuration in detail. This repository contains the code and a quick way to download the code.
+This repository contains two versions of a Python command-line tool that manages Sisense plugin states via the REST API, using a configuration file as the source of truth.
 
-A Python command line tool that enables and disables Sisense plugins via the REST API, using a simple configuration file as the source of truth.
+- **`plugin_manager.py`** — calls the Sisense REST API directly using `requests`. Documented in [Managing Sisense Plugin States via the REST API](https://community.sisense.com/forum/add-ons-plug-ins-28/topic/managing-sisense-plugin-states-via-the-rest-api-5363/).
+- **`plugin_manager_pysisense.py`** — same feature set, but delegates all API calls to the [pySisense](https://community.sisense.com/forum/pysisense-45/topic/pysisense-programmable-sisense-environment-management-4407/) library. Serves as a practical example of pySisense usage. Requires the pySisense development branch (the Plugins module is not yet included in the current PyPI release).
 
-Supports enabling and disabling plugins, isolating a single plugin for faster development builds, saving and restoring named snapshots of plugin state, and previewing changes before applying them. The tool does not install or uninstall plugins, and does not update or modify plugin code.
+Both scripts share the same `config.yaml` format, produce identical output, and read from the same `snapshots/` directory.
+
+Supports enabling and disabling plugins, isolating a single plugin for faster development builds, saving and restoring named snapshots of plugin state, and previewing changes before applying them. The tools do not install or uninstall plugins, and do not update or modify plugin code.
 
 ---
 
